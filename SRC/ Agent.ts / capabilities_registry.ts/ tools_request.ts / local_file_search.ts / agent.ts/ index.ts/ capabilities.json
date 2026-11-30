@@ -1,36 +1,58 @@
 
-export type ApprovalPolicy = "never" | "always";
-
-export interface AgentContext {
-  userId: string;
-  sessionId: string;
-  approved?: boolean;
-  metadata?: Record<string, unknown>;
-}
-
-export interface ToolDefinition<TInput = unknown, TOutput = unknown> {
-  name: string;
-  description: string;
-  version: string;
-  approval: ApprovalPolicy;
-
-  execute(
-    input: TInput,
-    context: AgentContext
-  ): Promise<TOutput>;
-}
-
-export interface ToolRequest {
-  id: string;
-  tool: string;
-  input: unknown;
-  approved?: boolean;
-}
-
-export interface ToolResult<T = unknown> {
-  requestId: string;
-  tool: string;
-  success: boolean;
-  data?: T;
-  error?: string;
+{
+  "name": "iriel.ai",
+  "module": "agent-capabilities",
+  "version": "1.0.0",
+  "capabilities": [
+    {
+      "id": "files.search",
+      "name": "Local File Search",
+      "module": "agent/local-file-search",
+      "access": "read-only",
+      "approval": "never",
+      "enabled": false
+    },
+    {
+      "id": "computer.context",
+      "name": "Computer Context",
+      "access": "context-only",
+      "approval": "always",
+      "enabled": false
+    },
+    {
+      "id": "mcp.discover",
+      "name": "MCP Discovery",
+      "access": "discovery-only",
+      "approval": "never",
+      "enabled": false
+    },
+    {
+      "id": "code.generate",
+      "name": "Code Generation",
+      "access": "generate-only",
+      "approval": "never",
+      "enabled": false
+    },
+    {
+      "id": "image.generate",
+      "name": "Image Generation",
+      "access": "generate-only",
+      "approval": "never",
+      "enabled": false
+    },
+    {
+      "id": "storage.inventory",
+      "name": "Storage Inventory",
+      "access": "read-only",
+      "approval": "never",
+      "enabled": false
+    }
+  ],
+  "security": {
+    "requireAuthenticatedUser": true,
+    "requireSessionContext": true,
+    "denyUnregisteredCapabilities": true,
+    "requireExplicitApprovalForProtectedActions": true,
+    "allowUnrestrictedFilesystemAccess": false
+  }
 }
