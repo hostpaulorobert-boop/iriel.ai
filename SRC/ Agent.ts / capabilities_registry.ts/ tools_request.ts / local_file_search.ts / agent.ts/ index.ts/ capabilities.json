@@ -1,0 +1,9 @@
+src/
+└── agent/
+    ├── types.ts
+    ├── capability-registry.ts
+    ├── tool-request.ts
+    ├── local-file-search.ts
+    ├── agent.ts
+    └── index.ts
+└── capabilities.json
